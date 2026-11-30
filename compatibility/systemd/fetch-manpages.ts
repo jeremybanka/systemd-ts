@@ -188,7 +188,6 @@ function extract(outputPath: string) {
   return extractTarball({
     file: tarballPath,
     cwd: outputPath,
-    gzip: true,
     strip: 1,
     filter: (archivePath) => {
       const relativePath = archivePath.split(`/`).slice(1).join(`/`);
