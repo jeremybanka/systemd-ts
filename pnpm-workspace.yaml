@@ -38,7 +38,7 @@ catalog:
   dprint: 0.66.2
   pin-dependencies-checker: 2.7.1
   takua: 0.2.3
-  tar: 8.1.4
+  tar: 8.1.5
   typescript: 7.0.2
   vite-plus: 1.9.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
