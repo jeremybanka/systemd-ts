@@ -27,15 +27,15 @@ minimumReleaseAgeExclude:
 
 catalog:
   "@changesets/cli": 3.1.0
-  "@dprint/json": 0.28.2
-  "@dprint/markdown": 0.30.2
-  "@dprint/oxc": 0.54.0
-  "@dprint/toml": 0.11.2
+  "@dprint/json": 0.28.3
+  "@dprint/markdown": 0.30.3
+  "@dprint/oxc": 0.54.1
+  "@dprint/toml": 0.11.3
   "@types/node": 26.6.11
   "@typescript/native-preview": 7.0.0-dev.20260707.2
   cspell: 10.7.0
   dprint-plugin-yaml: 0.6.0
-  dprint: 0.66.1
+  dprint: 0.66.2
   pin-dependencies-checker: 2.7.1
   takua: 0.2.3
   tar: 8.1.4
