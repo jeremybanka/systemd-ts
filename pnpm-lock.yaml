@@ -220,8 +220,8 @@ catalogs:
       specifier: 0.2.3
       version: 0.2.3
     tar:
-      specifier: 8.1.5
-      version: 8.1.5
+      specifier: 8.1.7
+      version: 8.1.7
     typescript:
       specifier: 7.0.2
       version: 7.0.2
@@ -271,7 +271,7 @@ importers:
         version: 2.7.1
       tar:
         specifier: 'catalog:'
-        version: 8.1.5
+        version: 8.1.7
       typescript:
         specifier: 'catalog:'
         version: 7.0.2
@@ -1941,8 +1941,8 @@ packages:
   takua@0.2.3:
     resolution: {integrity: sha512-X/UsrLMSttBXrgAthtDZW9iuorphm7dgm5h6AskgpONCtpwd59zo8dN3sPHzi9LkEZ2mfxTVWMqAZpsoeEIt1Q==}
 
-  tar@8.1.5:
-    resolution: {integrity: sha512-59kJNNa8gqGzB/R+qFijxZx6HY0ItDoEutkEG9BY00b4vbJ9F3QdP4jLg9LkP6sG0fPSBL9wVSCrEhFRHEbjaA==}
+  tar@8.1.7:
+    resolution: {integrity: sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==}
     engines: {node: '>=22'}
 
   tinybench@6.2.5:
@@ -3402,7 +3402,7 @@ snapshots:
 
   takua@0.2.3: {}
 
-  tar@8.1.5: {}
+  tar@8.1.7: {}
 
   tinybench@6.2.5: {}
 
