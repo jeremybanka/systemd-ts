@@ -169,6 +169,63 @@ describe(`systemd-ts unit`, () => {
     },
   );
 
+  test(`renders systemd v263 directives`, () => {
+    const service = new SystemdService({
+      name: `uring-worker`,
+      unit: {
+        Tags: [`company.role=worker company.batch`, ``, `company.role=canary`],
+      },
+      service: {
+        ExecStart: `/usr/bin/true`,
+        IOUringFilter: [`~uring_cmd,uring_cmd128`, `send_zc`],
+        StandardInput: `tty-graceful`,
+        StandardOutput: `broker-log`,
+        StandardError: `broker`,
+      },
+    });
+
+    const rendered = service.render();
+    expect(rendered.ok).toBe(true);
+    if (!rendered.ok) {
+      throw rendered.error;
+    }
+    expect(rendered.value).toContain(
+      `Tags=company.role=worker company.batch\nTags=\nTags=company.role=canary`,
+    );
+    expect(rendered.value).toContain(
+      `IOUringFilter=~uring_cmd,uring_cmd128\nIOUringFilter=send_zc`,
+    );
+    expect(rendered.value).toContain(`StandardInput=tty-graceful`);
+    expect(rendered.value).toContain(`StandardOutput=broker-log`);
+    expect(rendered.value).toContain(`StandardError=broker`);
+  });
+
+  test.each([`broker`, `broker-log`] as const)(
+    `renders StandardInput=%s and tags a timer unit`,
+    (standardInput) => {
+      const service = new SystemdService({
+        name: `interactive-worker`,
+        service: { ExecStart: `/usr/bin/true`, StandardInput: standardInput },
+      });
+      const timer = new SystemdTimer({
+        name: `interactive-worker`,
+        unit: { Tags: `company.batch` },
+        timer: { OnCalendar: `daily` },
+      });
+
+      const renderedService = service.render();
+      const renderedTimer = timer.render();
+      if (!renderedService.ok) {
+        throw renderedService.error;
+      }
+      if (!renderedTimer.ok) {
+        throw renderedTimer.error;
+      }
+      expect(renderedService.value).toContain(`StandardInput=${standardInput}\n`);
+      expect(renderedTimer.value).toContain(`[Unit]\nTags=company.batch\n`);
+    },
+  );
+
   test(`renders a timer unit`, () => {
     const timer = new SystemdTimer({
       name: `backup-db`,

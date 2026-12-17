@@ -1,0 +1,18 @@
+version: v263
+status: compatible
+reviewedAt: 2026-12-17
+notes: >-
+  Reviewed cached v263 manpages, NEWS, and README against v262.2, plus the upstream unit
+  parsers for the new directives. Added Tags= unit typings, IOUringFilter= service typings,
+  and the tty-graceful, broker, and broker-log standard I/O modes. No other service or timer
+  directives were added or removed. Updated documentation for read-only /run/ under
+  ProtectSystem=strict, mount namespace restrictions, credential store conditions, dm-crypt
+  detection, root setting precedence, root hash signatures, default slices, vsock isolation,
+  io_uring coverage of existing sandbox settings, dangling standard I/O symbolic links, and
+  comma-separated lists. Documented that systemctl is-enabled and disable now cover units
+  enabled by vendor symlinks; units managed by this package are enabled in the administrator
+  or user unit directories, so existing wrappers need no changes. The new systemctl wait,
+  systemctl --vendor, and systemd-notify --fdstore-wipe= features are additive and not wrapped. Timer, kill, and time
+  manpages are unchanged. Compatibility is based on upstream source review and local static,
+  unit, and build checks; live integration tests could not run locally because no Docker
+  daemon is available, and no test ran against a v263 service manager.
