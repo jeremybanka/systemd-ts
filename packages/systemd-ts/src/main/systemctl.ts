@@ -48,7 +48,16 @@ export class Systemctl {
     return this.run(`enable`, unit);
   }
 
-  /** Disables a unit by filename. */
+  /**
+   * Disables a unit by filename.
+   *
+   * Since systemd v263, this also turns off units that the vendor enabled below
+   * `/usr/`, by shadowing the vendor's symlinks in the unit configuration
+   * directory. Masks are left in place.
+   *
+   * Sources:
+   * - systemd v263, `systemctl(1)` and `NEWS`
+   */
   public async disable(unit: string): Promise<Result<CommandOutput, SystemctlCommandError>> {
     return this.run(`disable`, unit);
   }
@@ -61,8 +70,12 @@ export class Systemctl {
   /**
    * Checks the install-time enablement state of a unit file.
    *
-   * Source:
-   * - systemd v260.1, `systemctl(1)`
+   * Since systemd v263, units that the vendor enabled with a dependency symlink
+   * below `/usr/` are reported as `enabled`. Earlier versions report them as
+   * `disabled`, or `static` for instances.
+   *
+   * Sources:
+   * - systemd v263, `systemctl(1)` and `NEWS`
    */
   public async isEnabled(
     unit: string,
