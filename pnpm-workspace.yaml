@@ -29,7 +29,7 @@ catalog:
   "@changesets/cli": 3.2.0
   "@dprint/json": 0.28.3
   "@dprint/markdown": 0.31.1
-  "@dprint/oxc": 0.56.0
+  "@dprint/oxc": 0.57.0
   "@dprint/toml": 0.11.3
   "@types/node": 26.6.12
   "@typescript/native-preview": 7.0.0-dev.20260707.2
