@@ -31,7 +31,6 @@
     "@dprint/oxc": "catalog:",
     "@dprint/toml": "catalog:",
     "@types/node": "catalog:",
-    "@typescript/native-preview": "catalog:",
     "cspell": "catalog:",
     "dprint": "catalog:",
     "dprint-plugin-yaml": "catalog:",

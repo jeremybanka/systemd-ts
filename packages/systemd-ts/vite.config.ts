@@ -1,8 +1,4 @@
-import { fileURLToPath } from "node:url";
-
 import { defineConfig } from "vite-plus";
-
-const tsgoPath = fileURLToPath(new URL(`../../node_modules/.bin/tsgo`, import.meta.url));
 
 const config: ReturnType<typeof defineConfig> = defineConfig({
   pack: {
@@ -13,9 +9,6 @@ const config: ReturnType<typeof defineConfig> = defineConfig({
     sourcemap: true,
     dts: {
       generator: "tsgo",
-      tsgo: {
-        path: tsgoPath,
-      },
     },
     exports: true,
     deps: {
