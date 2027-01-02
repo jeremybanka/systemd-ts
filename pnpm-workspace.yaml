@@ -27,7 +27,7 @@ minimumReleaseAgeExclude:
 
 catalog:
   "@changesets/cli": 3.2.0
-  "@dprint/json": 0.28.3
+  "@dprint/json": 0.28.4
   "@dprint/markdown": 0.31.1
   "@dprint/oxc": 0.58.0
   "@dprint/toml": 0.11.3
